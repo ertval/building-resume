@@ -95,3 +95,4 @@ Agentic backend engineer and educator transitioning to AI-native systems enginee
 ## Interests
 
 Art, Science, Technology, Muay Thai, Cooking, Traveling
+
