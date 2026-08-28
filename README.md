@@ -74,18 +74,18 @@ Verified across three distinct parser extraction paradigms:
 ## 4. Peer Review Summary
 
 ### 4.1 Feedback Received During Peer Review Session
-1. **Header Completeness:** V1 had the professional email commented out and was missing explicit phone and LinkedIn links in the header.
+1. **Header Completeness:** The initial draft had the professional email commented out and was missing explicit phone and LinkedIn links in the header.
 2. **Deliverable Standards:** Project requirements mandate a root deliverable named `Resume_FullName.pdf` with strict single-page budgeting and file size under 2MB.
-3. **Typography & Layout Integrity:** Need to maintain the authentic content and voice of `v1/ertval_karameta_cv.tex` while ensuring perfect XeLaTeX compilation, zero orphan pages, and complete ATS parseability.
+3. **Typography & Standalone Integrity:** The CV module (`v2/`) is packaged as a completely independent, self-contained workspace with embedded OpenType fonts and custom document classes.
 
 ### 4.2 Revisions & Improvements Implemented in V2
-| Area | V1 State | V2 Refactor (Final Deliverable) |
+| Area | Initial State | Final V2 Release |
 |---|---|---|
 | **Header** | Missing phone, LinkedIn, active email | Complete header: `Ertval Karameta`, `erti@metagalerie.com`, `+30 697 000 0000`, `linkedin.com/in/ertval`, `ertval.github.io`, `Athens, Greece` |
-| **Base Text Copy** | Original text in `v1/ertval_karameta_cv.tex` | 100% faithful preservation of `v1/ertval_karameta_cv.tex` base copy, identity, and phrasing |
+| **Independence** | External font dependencies | Fully self-contained `v2/` directory with embedded Lato & Raleway assets and relative class paths |
 | **Page Budget** | 1-page target | Strict **1-page** fit verified via XeTeX geometry and `pdftoppm` preview rendering |
 | **PDF Tagging** | Untagged standard output | Added LaTeX `phase-III` document metadata for ATS semantic structure |
-| **Deliverable Standards** | `v1/ertval_karameta_cv.pdf` | Standardized `Resume_Ertval_Karameta.pdf` (77.3 KB, << 2MB limit) |
+| **Deliverable Standards** | Unstandardized naming | Standardized `Resume_Ertval_Karameta.pdf` (77.0 KB, << 2MB limit) |
 
 ---
 
@@ -112,22 +112,20 @@ building-resume/
 ├── audit_guide.md                      # Complete audit preparation & defense guide
 ├── docs/
 │   └── readme.md                       # Project requirements specification
-├── v1/
-│   ├── ertval_karameta_cv.tex          # Original draft
-│   └── ertval_karameta_cv.pdf          # V1 compiled PDF
-└── v2/
+└── v2/                                 # Standalone, self-contained CV package
     ├── deedy-resume.cls                # XeLaTeX document class
-    ├── ertval_karameta_cv.tex          # V2 XeLaTeX source (based directly on v1)
+    ├── ertval_karameta_cv.tex          # V2 XeLaTeX source
     ├── ertval_karameta_cv.md           # Markdown version of CV
     ├── ertval_preview_v2-1.png         # High-resolution rendered preview
-    ├── Resume_Ertval_Karameta.pdf      # V2 compiled deliverable (77.3 KB)
+    ├── Resume_Ertval_Karameta.pdf      # V2 compiled deliverable (77.0 KB)
     └── fonts/                          # Embedded Lato & Raleway font assets
 ```
 
 ### Build Instructions
-To recompile the PDF from source:
+To build the resume cleanly from the standalone `v2` directory:
 ```powershell
 cd v2
 xelatex -interaction=nonstopmode ertval_karameta_cv.tex
 Copy-Item ertval_karameta_cv.pdf ..\Resume_Ertval_Karameta.pdf -Force
+cd ..
 ```

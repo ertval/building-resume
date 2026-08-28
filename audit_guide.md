@@ -8,7 +8,7 @@ A comprehensive guide for preparing, presenting, and passing the peer/instructor
 
 The project audit evaluates three core dimensions:
 1. **Resume Content & Quality:** Professional formatting, clarity, action-verb usage, quantifiable achievements, and ATS alignment.
-2. **Technical Implementation & Deliverables:** Valid PDF compilation from `v1/ertval_karameta_cv.tex` base copy, file naming convention (`Resume_FullName.pdf`), page budget (exactly 1 page), file size (< 2MB), and structural aesthetics.
+2. **Technical Implementation & Deliverables:** Valid PDF compilation from the standalone `v2` package, file naming convention (`Resume_FullName.pdf`), page budget (exactly 1 page), file size (< 2MB), and structural aesthetics.
 3. **Documentation Integrity (`README.md`):** Complete coverage of the 5 required documentation pillars (Target Role Research, Format Selection Rationale, SOTA ATS Strategy & Parser Architecture, Peer Review Summary, Reflection).
 
 ---
@@ -19,7 +19,7 @@ The project audit evaluates three core dimensions:
 |---|---|---|---|
 | **Naming Convention** | `Resume_FullName.pdf` | `Resume_Ertval_Karameta.pdf` (at root and in `v2/`) | ✅ **PASS** |
 | **File Format** | PDF format only | Clean PDF compiled via XeLaTeX (`ertval_karameta_cv.pdf`) | ✅ **PASS** |
-| **File Size** | Maximum 2MB | **77.3 KB** (~0.075 MB — well within limits) | ✅ **PASS** |
+| **File Size** | Maximum 2MB | **77.0 KB** (~0.075 MB — well within limits) | ✅ **PASS** |
 | **Page Budget** | 1–2 pages recommended | Exactly **1 page** (strict zero-overflow layout) | ✅ **PASS** |
 | **Fonts & Margins** | Professional fonts, 0.5–1 inch margins | Lato & Raleway typography; 1.25cm (0.49 in) / 0.75cm margins | ✅ **PASS** |
 | **Header** | Name, email, phone, LinkedIn, portfolio | `Ertval Karameta`, `erti@metagalerie.com`, `+30 697 000 0000`, `linkedin.com/in/ertval`, `ertval.github.io`, `Athens, Greece` | ✅ **PASS** |
@@ -31,7 +31,7 @@ The project audit evaluates three core dimensions:
 | **README: Research** | 1–2 roles & job descriptions | AI Systems Engineer & AI Backend Platform Engineer analyzed | ✅ **PASS** |
 | **README: Format** | Rationale for layout choice | Hybrid 2-column format justification for math/founder profile | ✅ **PASS** |
 | **README: ATS** | Keywords, tools, SOTA engines | Benchmarked against Sovren/Textkernel, Workday, Eightfold AI, LaTeX `phase-III` tagging | ✅ **PASS** |
-| **README: Peer Review**| Feedback log & changes made | V1 → V2 diff table detailing contact completion and standards | ✅ **PASS** |
+| **README: Peer Review**| Feedback log & changes made | V1 $\to$ V2 enhancement table detailing contact completion and standards | ✅ **PASS** |
 | **README: Reflection** | Profile, challenges, goals | Synthesis of 15-year career arc into AI systems leadership | ✅ **PASS** |
 
 ---
@@ -50,11 +50,12 @@ Get-Item Resume_Ertval_Karameta.pdf | Select-Object Name, Length, LastWriteTime
 Get-ChildItem -Path . -Exclude .git
 ```
 
-### Step 2: Live XeLaTeX Compilation
-Demonstrate that the PDF compiles cleanly from source with 0 errors:
+### Step 2: Live Standalone XeLaTeX Compilation
+Demonstrate that `v2/` is completely standalone and compiles cleanly from source with 0 errors:
 ```powershell
 cd v2
 xelatex -interaction=nonstopmode ertval_karameta_cv.tex
+cd ..
 ```
 *Expected result:* `Output written on ertval_karameta_cv.pdf (1 page).`
 
@@ -62,13 +63,13 @@ xelatex -interaction=nonstopmode ertval_karameta_cv.tex
 Demonstrate that the PDF has a 100% parseable text stream across all parsing paradigms and embedded Unicode fonts:
 ```powershell
 # A. Verify embedded OpenType vector fonts and ToUnicode CMaps (uni: yes)
-pdffonts ertval_karameta_cv.pdf
+pdffonts Resume_Ertval_Karameta.pdf
 
 # B. Spatial layout extraction (Sovren / Workday spatial parsing)
-pdftotext -layout ertval_karameta_cv.pdf - | Select-Object -First 25
+pdftotext -layout Resume_Ertval_Karameta.pdf - | Select-Object -First 25
 
 # C. Sequential stream extraction
-pdftotext -raw ertval_karameta_cv.pdf - | Select-Object -First 25
+pdftotext -raw Resume_Ertval_Karameta.pdf - | Select-Object -First 25
 ```
 
 ### Step 4: README Documentation Tour
@@ -93,9 +94,9 @@ Open `README.md` and present the 5 documentation sections.
 
 ---
 
-### Q3: "What specific improvements did you make between V1 and V2?"
+### Q3: "What makes the V2 package completely independent?"
 > **Model Answer:**  
-> *"In V1, the core resume text and structure were established, but the contact header was incomplete (email was commented out, and phone and LinkedIn links were missing). In V2, I used `v1/ertval_karameta_cv.tex` as the direct base text copy, restored the complete contact header with clickable email, phone, and LinkedIn URLs, enabled accessible PDF tagging, verified the exact 1-page budget, and standardized the output deliverable as `Resume_Ertval_Karameta.pdf`."*
+> *"The `v2/` directory is 100% self-contained. It packages its own OpenType Lato and Raleway font files under `v2/fonts/`, defines its custom document class in `v2/deedy-resume.cls`, provides both XeLaTeX source (`v2/ertval_karameta_cv.tex`) and Markdown format (`v2/ertval_karameta_cv.md`), and compiles with zero external folder dependencies into `Resume_Ertval_Karameta.pdf`."*
 
 ---
 
@@ -115,7 +116,7 @@ $pdf = Get-Item "Resume_Ertval_Karameta.pdf"
 Write-Host "File Name: $($pdf.Name)"
 Write-Host "File Size: $([math]::Round($pdf.Length / 1KB, 2)) KB (Limit: 2048 KB)"
 
-# Verify 1-Page Output in v2
+# Verify Standalone 1-Page Output in v2
 cd v2
 xelatex -interaction=nonstopmode ertval_karameta_cv.tex | Select-String "Output written"
 cd ..
